@@ -12,7 +12,7 @@ Head of Platform and Data Engineering at [Cardo AI](https://cardoai.com). I buil
 
 I contribute upstream to the projects I run in production:
 
-- [trinodb/charts](https://github.com/trinodb/charts/pulls?q=is%3Apr+author%3Asdaberdaku+is%3Amerged): 17 merged PRs, including KEDA worker autoscaling, graceful worker shutdown, NetworkPolicy, the JMX exporter, and PDBs, lifecycle hooks and rollout strategies for Trino Gateway. Nominated as a Trino Champion in 2024 for this work.
+- [trinodb/charts](https://github.com/trinodb/charts/pulls?q=is%3Apr+author%3Asdaberdaku+is%3Amerged): KEDA worker autoscaling, graceful worker shutdown, NetworkPolicy, the JMX exporter, and PDBs, lifecycle hooks, rollout strategies and Gateway API routes for Trino Gateway. Nominated as a Trino Champion in 2024 for this work.
 - [trinodb/trino](https://github.com/trinodb/trino/pulls?q=is%3Apr+author%3Asdaberdaku+is%3Amerged): Delta Lake connector fixes (transaction conflict retries, `_delta_log` caching), a SQL routine compiler fix and a correctness fix for dynamic filters with `IS NOT DISTINCT FROM`
 - [apache/airflow](https://github.com/apache/airflow/pulls?q=is%3Apr+author%3Asdaberdaku+is%3Amerged): AWS STS region support for the HashiCorp Vault provider; templated `conn_id` and `config_kwargs` in `@task.pyspark`; a liveness-probe `terminationGracePeriodSeconds` for Celery workers in the Helm chart
 
@@ -22,10 +22,11 @@ I contribute upstream to the projects I run in production:
 | --- | --- |
 | [kafka2delta](https://github.com/sdaberdaku/kafka2delta) | Streams Kafka topics into Delta Lake tables. On [PyPI](https://pypi.org/project/kafka2delta/). |
 | [nodereaper](https://github.com/sdaberdaku/nodereaper) | Removes empty and unhealthy Kubernetes nodes when autoscalers fail to scale down |
+| [keda-trino-scaler](https://github.com/sdaberdaku/keda-trino-scaler) | KEDA external scaler that scales Trino workers, or any other workload, on the result of a Trino query. Image and Helm chart on [GHCR](https://github.com/sdaberdaku/keda-trino-scaler/pkgs/container/keda-trino-scaler). |
 | [gluecat](https://github.com/sdaberdaku/gluecat) | Spark catalog plugin for the AWS Glue Data Catalog: one Glue catalog ID and IAM role per Spark catalog, Delta Lake tables, no Hive client. On [Maven Central](https://central.sonatype.com/search?q=io.github.sdaberdaku.gluecat). |
 | [aws-glue-data-catalog-spark-client](https://github.com/sdaberdaku/aws-glue-data-catalog-spark-client) | Lets Apache Spark, including Spark 4, use the AWS Glue Data Catalog as its metastore |
 | [spark-with-glue](https://github.com/sdaberdaku/spark-with-glue) | Apache Spark Docker image with Glue metastore support built in |
-| [spark-images](https://github.com/sdaberdaku/spark-images) | Apache Spark 3.5 to 4.2 images for Python 3.11 to 3.15, amd64 and arm64, on [GHCR](https://github.com/sdaberdaku/spark-images/pkgs/container/spark) |
+| [spark-images](https://github.com/sdaberdaku/spark-images) | Apache Spark 3.5 to 4.3 images for Python 3.11 to 3.15, amd64 and arm64, on [GHCR](https://github.com/sdaberdaku/spark-images/pkgs/container/spark) |
 | [spark-connect-chart](https://github.com/sdaberdaku/spark-connect-chart) | Helm chart for a Spark Connect server on the stock Apache Spark images, tested on kind with a PySpark client and released on its own for each new Spark version. On [GHCR](https://github.com/sdaberdaku/spark-connect-chart/pkgs/container/charts%2Fspark-connect). |
 | [charts](https://github.com/sdaberdaku/charts) | Helm charts for Spark Connect, Spark History Server, Trino, Karpenter and Kyverno |
 | [pysparkonk8s](https://github.com/sdaberdaku/pysparkonk8s) | Airflow provider that runs `@task.pyspark` tasks as Spark drivers on Kubernetes, with executor pods created and removed per task. On [PyPI](https://pypi.org/project/airflow-provider-pysparkonk8s/). |
@@ -38,6 +39,11 @@ I contribute upstream to the projects I run in production:
 
 Articles on [Medium](https://medium.com/@sebastiandaberdaku):
 
+- [A KEDA scaler for Trino](https://itnext.io/a-keda-scaler-for-trino-9994ce45dabb)
+- [Running Airflow’s Celery workers on SQS instead of Redis](https://itnext.io/running-airflows-celery-workers-on-sqs-instead-of-redis-cf4865ca0845)
+- [A Helm chart for Spark Connect on Kubernetes](https://itnext.io/a-helm-chart-for-spark-connect-on-kubernetes-e3d6aefc6b74)
+- [Spark images for the Python your driver runs](https://itnext.io/spark-images-for-the-python-your-driver-runs-3878cae6aecd)
+- [One Spark cluster per Airflow task on Kubernetes](https://itnext.io/one-spark-cluster-per-airflow-task-on-kubernetes-afdc7acf4fb7)
 - [Streaming hundreds of Postgres tables into Delta Lake with one Spark query per database](https://itnext.io/streaming-hundreds-of-postgres-tables-into-delta-lake-with-one-spark-query-per-database-08983ddddfd6)
 - [AWS Glue for Spark and Delta Lake without the Hive client](https://itnext.io/aws-glue-for-spark-and-delta-lake-without-the-hive-client-61c29e4db39d)
 - [What ten months of deleting idle nodes taught us about Karpenter](https://itnext.io/what-ten-months-of-deleting-idle-nodes-taught-us-about-karpenter-df79f445b02d)
