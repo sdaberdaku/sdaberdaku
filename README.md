@@ -14,7 +14,7 @@ I contribute upstream to the projects I run in production:
 
 - [trinodb/charts](https://github.com/trinodb/charts/pulls?q=is%3Apr+author%3Asdaberdaku+is%3Amerged): KEDA worker autoscaling, graceful worker shutdown, NetworkPolicy, the JMX exporter, and PDBs, lifecycle hooks, rollout strategies and Gateway API routes for Trino Gateway. Nominated as a Trino Champion in 2024 for this work.
 - [trinodb/trino](https://github.com/trinodb/trino/pulls?q=is%3Apr+author%3Asdaberdaku+is%3Amerged): Delta Lake connector fixes (transaction conflict retries, `_delta_log` caching), an Iceberg connector fix for filters on `fixed` columns, a SQL routine compiler fix and a correctness fix for dynamic filters with `IS NOT DISTINCT FROM`
-- [apache/airflow](https://github.com/apache/airflow/pulls?q=is%3Apr+author%3Asdaberdaku+is%3Amerged): AWS STS region support for the HashiCorp Vault provider; templated `conn_id` and `config_kwargs` in `@task.pyspark`; a liveness-probe `terminationGracePeriodSeconds` for Celery workers in the Helm chart
+- [apache/airflow](https://github.com/apache/airflow/pulls?q=is%3Apr+author%3Asdaberdaku+is%3Amerged): AWS STS region support for the HashiCorp Vault provider; templated `conn_id` and `config_kwargs` in `@task.pyspark`; in the Helm chart, a liveness-probe `terminationGracePeriodSeconds` for Celery workers and a separate image per Celery worker set
 
 **Projects**
 
